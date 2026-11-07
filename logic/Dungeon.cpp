@@ -26,12 +26,19 @@ bool isValidDungeon(const std::string& dungeonName)
 std::list<Location*> Dungeon::getOutsideDependentLocations() const
 {
     std::list<Location*> outsideLocs = {};
-    for (auto loc : locations) 
+    for (const auto& loc : locations) 
     {
-        for (auto outsideLoc : loc->outsideDependentLocations)
+        for (const auto& outsideLoc : loc->outsideDependentLocations)
         {
             outsideLocs.push_back(outsideLoc);
         }
     }
+
+    if(!hasNaturalBossLocation && bossLocation) {
+        for(const auto& outsideLoc : bossLocation->outsideDependentLocations) {
+            outsideLocs.push_back(outsideLoc);
+        }
+    }
+
     return outsideLocs;
 }
