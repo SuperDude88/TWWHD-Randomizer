@@ -21,7 +21,7 @@ namespace Utility {
             #endif
         #elif defined(DEVKITPRO)
             return "/vol/content/";
-        #elif defined(APPLE)
+        #elif defined(__APPLE__)
             return "../../../data/";
         #else
             return "./data/";
